@@ -1,11 +1,11 @@
 # SPDX-License-Identifier: GPL-2.0-only
-# Copyright © Interactive Echoes. All rights reserved.
+# Copyright © mozahzah. All rights reserved.
 # Author: mozahzah
 
 cmake_minimum_required(VERSION 3.20)
-project(IELog VERSION 1.0.0 LANGUAGES CXX)
+project(MyLog VERSION 1.0.0 LANGUAGES CXX)
 
-set(IELOG_INCLUDE_EXAMPLES TRUE)
+set(MyLog_INCLUDE_EXAMPLES TRUE)
 
 message("\n------------------------------------------------------------")
 message("${PROJECT_NAME}\n")
@@ -30,7 +30,7 @@ target_include_directories(${PROJECT_NAME} INTERFACE ${CMAKE_CURRENT_SOURCE_DIR}
 message("Setting up install")
 install(TARGETS ${PROJECT_NAME} PUBLIC_HEADER DESTINATION "${CMAKE_INSTALL_INCLUDEDIR}/${PROJECT_NAME}")
 
-if(IELOG_INCLUDE_EXAMPLES)
+if(MyLog_INCLUDE_EXAMPLES)
   add_subdirectory(Examples)
 endif()
 

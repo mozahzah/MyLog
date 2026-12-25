@@ -1,11 +1,11 @@
 // SPDX-License-Identifier: GPL-2.0-only
-// Copyright © Interactive Echoes. All rights reserved.
+// Copyright © mozahzah. All rights reserved.
 // Author: mozahzah
 
-#include "IELog.h"
+#include "MyLog.h"
 
 int main()
 {
-    IELOG_SUCCESS("Success");
+    MyLog_SUCCESS("Success");
     return 0;
 }
