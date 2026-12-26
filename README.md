@@ -12,20 +12,20 @@ MyLog is a lightweight, header-only logging utility for C++20 applications.
   Color-coded `printf`-style console logging with automatic caller function names (`std::source_location`).
 
 - **Result Handling (`MyResult`):**  
-  Structured return type with `MyResult::Type` status codes, optional messages, and automatic `std::source_location` logging (`ENABLE_MYLOG_RESULT_LOGGING`, enabled by default).
-
-### Options
-```cpp
-// Suppress result logging before including MyLog.h (defaults to true)
-#define ENABLE_MYLOG_RESULT_LOGGING false
-#include "MyLog.h"
-```
+  Structured return type with `MyResult::Type` status codes, optional messages and automatic `std::source_location` logging (`ENABLE_MYLOG_RESULT_LOGGING`, enabled by default).
 
 > [!NOTE]
 > **Automatic Boolean Evaluation (`MyResult`):** Using a `MyResult` in a boolean context (e.g., `if (DoWork())`) automatically logs and responds based on its `MyResult::Type`:
-> - **`Success` (`1`):** Logs success and evaluates to `true`.
-> - **Non-fatal (`> 1` — `InvalidArgument`, `Unimplemented`):** Logs a warning and evaluates to `false`.
-> - **Fatal (`<= 0` — `Fail`, `OutOfMemory`, `NotSupported`, `Unknown`):** Logs an error and calls `abort()`.
+> - **Success (`1`):** Logs success and evaluates to `true`.
+> - **Non-fatal (`> 1`):** Logs a warning and evaluates to `false`.
+> - **Fatal (`<= 0`):** Logs an error and calls `abort()`.
+
+### Options
+You can suppress result logging before including MyLog.h (defaults to true).
+```cpp
+#define ENABLE_MYLOG_RESULT_LOGGING false
+#include "MyLog.h"
+```
 
 ## Prerequisites
 
