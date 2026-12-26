@@ -12,11 +12,8 @@
 #include <stdio.h>
 #include <string>
 
-#define ENABLE_MYLOG_ASSERT true
-#ifdef ENABLE_MYLOG_ASSERT
-    #define MyLogAssert(Expression) (assert(Expression), Expression)
-#else
-    #define MyLogAssert(Expression) (Expression)
+#ifndef ENABLE_MY_RESULT_LOGGING
+    #define ENABLE_MY_RESULT_LOGGING true
 #endif
 
 namespace Private
@@ -73,7 +70,6 @@ namespace Private
 #define MyLog_SUCCESS(Format, ...) Private::MyLog( 1,  std::source_location::current().function_name(), Format, ##__VA_ARGS__)
 #define MyLog_WARNING(Format, ...) Private::MyLog( 2,  std::source_location::current().function_name(), Format, ##__VA_ARGS__)
 
-#define ENABLE_MY_RESULT_LOGGING true
 struct MyResult
 {
 public:  
@@ -143,5 +139,7 @@ public:
     std::string Message = {};
 
 private:
+#if ENABLE_MY_RESULT_LOGGING
     const std::source_location CallerContext;
+#endif
 };
