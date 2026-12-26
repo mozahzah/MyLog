@@ -4,12 +4,11 @@
 
 #pragma once
 
-#include <cassert>
-#include <format>
 #include <source_location>
-#include <stdarg.h>
-#include <stdint.h>
-#include <stdio.h>
+#include <cstdarg>
+#include <cstdint>
+#include <cstdio>
+#include <cstdlib>
 #include <string>
 
 #ifndef ENABLE_MY_RESULT_LOGGING
@@ -24,8 +23,8 @@ namespace Private
     static constexpr const char* ColorSpecifierYellow = "\033[33m";
     inline void MyLog(int LogLevel, const char* FuncName, const char* Format, ...)
     {
-        const char* ColorCode = nullptr;
-        const char* LevelString = nullptr;
+        const char* ColorCode = ColorSpecifierReset;
+        const char* LevelString = "Log";
         switch (LogLevel)
         {
             case -1:
@@ -36,13 +35,13 @@ namespace Private
             } 
             case 0:
             {
-               ColorCode = ColorSpecifierReset;
+                ColorCode = ColorSpecifierReset;
                 LevelString = "Log";
                 break; 
             }
             case 1:
             {
-              ColorCode = ColorSpecifierGreen;
+                ColorCode = ColorSpecifierGreen;
                 LevelString = "Success";
                 break;  
             }
@@ -58,7 +57,7 @@ namespace Private
             }
         };
         std::printf("%sMyLog %s: ", ColorCode, LevelString);
-        va_list Args;
+        std::va_list Args;
         va_start(Args, Format);
         std::vprintf(Format, Args);
         va_end(Args);
@@ -73,7 +72,7 @@ namespace Private
 struct MyResult
 {
 public:  
-    enum class Type : int16_t
+    enum class Type : std::int16_t
     {
         NotSupported = -3,
         OutOfMemory = -2,
@@ -86,8 +85,6 @@ public:
 
 public:
     MyResult() = delete;
-    MyResult(const MyResult& other) = default;
-    MyResult(MyResult&& other) = default;
 
 #if ENABLE_MY_RESULT_LOGGING
     explicit MyResult(const MyResult::Type& _Type = Type::Unknown, const std::string _Message = std::string(), const std::source_location& _CallerContext = std::source_location::current())
@@ -114,21 +111,21 @@ operator bool() const
     if (static_cast<int16_t>(Type) <= 0)
     {
 #if ENABLE_MY_RESULT_LOGGING
-        Private::MyLog(-1, CallerContext.function_name(), Message.c_str());
+        Private::MyLog(-1, CallerContext.function_name(), "%s", Message.c_str());
 #endif
-        abort();
+        std::abort();
     }
     else if (static_cast<int16_t>(Type) > 1)
     {
 #if ENABLE_MY_RESULT_LOGGING
-        Private::MyLog(2, CallerContext.function_name(), Message.c_str());
+        Private::MyLog(2, CallerContext.function_name(), "%s", Message.c_str());
 #endif
         return false;
     }
     else // this->Type == MyResult::Type::Success
     {
 #if ENABLE_MY_RESULT_LOGGING
-        Private::MyLog(1, CallerContext.function_name(), Message.c_str());
+        Private::MyLog(1, CallerContext.function_name(), "%s", Message.c_str());
 #endif
         return true;
     }
@@ -140,6 +137,6 @@ public:
 
 private:
 #if ENABLE_MY_RESULT_LOGGING
-    const std::source_location CallerContext;
+    std::source_location CallerContext;
 #endif
 };
